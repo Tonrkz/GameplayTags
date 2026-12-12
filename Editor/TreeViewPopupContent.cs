@@ -2,6 +2,13 @@
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 
+#if UNITY_6000_2_OR_NEWER
+using TreeViewBase = UnityEditor.IMGUI.Controls.TreeView<int>;
+using TreeViewState = UnityEditor.IMGUI.Controls.TreeViewState<int>;
+#else
+using TreeViewBase = UnityEditor.IMGUI.Controls.TreeView;
+#endif
+
 namespace BandoWare.GameplayTags.Editor
 {
    public static class TreeViewMethodExtensions
@@ -15,7 +22,7 @@ namespace BandoWare.GameplayTags.Editor
 
    public class TreeViewPopupContent : PopupWindowContent
    {
-      public abstract class TreeView : UnityEditor.IMGUI.Controls.TreeView
+      public abstract class TreeView : TreeViewBase
       {
          public TreeView(TreeViewState state) : base(state)
          {
